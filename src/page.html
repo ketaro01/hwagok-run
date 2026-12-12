@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173e33"><title>도시도감 · 화곡동 입체지도</title><style>/* MAP_CSS */</style></head>
+<body>
+<header><div class="brand"><span class="brand-icon" data-icon="map"></span>도시도감</div><div class="header-divider"></div><div class="crumb"><span data-icon="pin"></span>서울특별시 <b>›</b> 강서구 <b>›</b> <strong>화곡동</strong></div><button class="help" id="help"><span data-icon="help"></span>조작 안내</button></header>
+<main>
+<aside id="panel"><div class="side-head"><div class="eyebrow"><i></i>서울 입체지도</div><h1>화곡동 구간 탐색</h1></div>
+<section class="trip"><canvas id="contours" aria-hidden="true"></canvas><div class="trip-head"><span class="line-chip"><b>5</b> 수도권 5호선</span><span class="length"></span></div>
+<div class="stops"><button class="stop" data-station="0"><i></i><span>까치산역<small>518</small></span><b data-icon="focus"></b></button><button class="stop" data-station="1"><i></i><span>화곡역<small>517</small></span><b data-icon="focus"></b></button></div></section>
+<section class="walks">
+  <h2><span data-icon="walk"></span>산책 코스</h2>
+  <div id="choices"></div>
+  <p>시속 4km 기준 예상 시간입니다. 공원 주변과 역 출구 인근 도로를 연결한 추천 경로로, 현장 보행 여건은 달라질 수 있습니다.</p>
+</section>
+<section class="layers"><h2><span data-icon="layers"></span>지도 레이어</h2>
+<button role="switch" aria-checked="true" data-layer="buildings"><i class="swatch stone" data-icon="buildings"></i>입체 건물<span class="switch"></span></button>
+<button role="switch" aria-checked="true" data-layer="examples"><i class="swatch blue" data-icon="cube"></i>예시 건물<small>연파랑 지붕</small><span class="switch"></span></button>
+<button role="switch" aria-checked="true" data-layer="green"><i class="swatch green" data-icon="tree"></i>공원·녹지<span class="switch"></span></button>
+<button role="switch" aria-checked="true" data-layer="street"><i class="swatch blue" data-icon="car"></i>차량·가로등<span class="switch"></span></button>
+<button role="switch" aria-checked="true" data-layer="people"><i class="swatch green" data-icon="walk"></i>보행자<small>확대 시 표시</small><span class="switch"></span></button>
+<button role="switch" aria-checked="true" data-layer="route"><i class="swatch purple" data-icon="route"></i>지하철 노선<span class="switch"></span></button>
+<button id="street-view"><span data-icon="focus"></span>화곡역 앞 거리 확대</button>
+<div class="tunnel-views"><strong>화곡터널 입구</strong><button data-tunnel="0">화곡역 쪽</button><button data-tunnel="1">까치산역 쪽</button></div>
+<p>차량과 보행자의 움직임은 예시입니다.</p>
+</section><section class="data"><h2><span data-icon="info"></span>지도 정보</h2><dl><dt>지도 자료의 건물 윤곽</dt><dd id="count"></dd><dt>지형 범위</dt><dd id="area"></dd></dl><p>연파랑 지붕은 건물 정보가 드문 곳에 배치한 예시 모형으로 집계에서 제외했습니다. 높이 정보가 없는 건물은 층수나 용도로 추정했습니다. 외관·수목·시설물·차량은 예시입니다. 보라색은 지하철 노선입니다.</p></section>
+<footer><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 기여자 · ODbL ↗</a><a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">© Overture Maps Foundation · ODbL ↗</a><a href="https://doi.org/10.5281/zenodo.8174931" target="_blank" rel="noopener">동아시아 건물 · Qian Shi 외 · CC BY 4.0 ↗</a><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">고도 · Mapzen Terrain Tiles ↗</a></footer></aside>
+<section id="view" aria-label="화곡동 입체지도"><canvas id="map" tabindex="0" aria-label="화곡동 지도. 왼쪽 드래그로 회전, 오른쪽 드래그로 이동, 휠로 확대 및 축소"></canvas><canvas id="trail" aria-hidden="true"></canvas><div id="labels"></div>
+<div class="map-top"><button id="panel-toggle" aria-expanded="false"><span data-icon="layers"></span>구간 탐색</button><div class="mode"><button id="mode3" aria-pressed="true"><span data-icon="cube"></span>입체</button><button id="mode2" aria-pressed="false"><span data-icon="flat"></span>평면</button></div></div>
+<div class="tools"><button id="north" title="북쪽을 위로 정렬" aria-label="북쪽을 위로 정렬"><b>N</b><svg id="needle" viewBox="0 0 30 32"><path d="M15 1 22 27 15 23Z" fill="#275744"/><path d="M15 1 8 27 15 23Z" fill="#9fb8a5"/></svg></button><div class="zoom"><button id="plus" aria-label="확대" title="확대">+</button><button id="minus" aria-label="축소" title="축소">−</button></div><button id="reset" title="전체 구간 보기" aria-label="전체 구간 보기"><span data-icon="fit"></span></button>
+<button id="motion" data-icon="pause" aria-label="차량·보행자 일시 정지"></button></div>
+<div class="scale"><span id="scale"></span><i id="scale-bar"></i></div>
+<article id="summary" hidden aria-live="polite">
+  <button id="refit" title="코스 전체 보기"><i></i><strong></strong><span></span></button>
+  <button id="dismiss" aria-label="산책 코스 숨기기">×</button>
+  <div id="itinerary"></div>
+</article>
+<div class="locator"><canvas id="mini" width="288" height="168" aria-label="현재 중심 위치를 표시한 축소 지도"></canvas><div><i></i><span id="location">전체 구간</span></div></div>
+<div id="failure" hidden></div></section></main>
+<dialog id="guide"><div class="dialog-title"><h2>지도 조작 안내</h2><button id="close" aria-label="닫기">×</button></div><dl><dt>시점 회전·기울이기</dt><dd>왼쪽 버튼 드래그</dd><dt>지도 이동</dt><dd>오른쪽 버튼 드래그</dd><dt>확대·축소</dt><dd>마우스 휠</dd><dt>터치 조작</dt><dd>한 손가락 회전<br>두 손가락 이동·확대</dd><dt>처음 시점으로</dt><dd>전체 구간 보기 버튼</dd></dl><p>평면에서는 드래그로 지도를 이동합니다.</p></dialog>
+<script>/* MAP_JS */</script></body></html>
+
